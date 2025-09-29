@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Enable class-based dark mode for Tailwind CDN
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { height: 100%; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+  <nav class="w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur shadow-sm md-6 rounded-2xl">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="h-3 w-3 rounded-full bg-blue-700"></div>
+        <span class="text-lg md:text-xl font-semibold">Google</span>
+      </div>
+      <button id="navProgress" type="button" class="text-sm md:text-base bg-blue-700 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold rounded-xl px-3 py-1.5 shadow transition duration-300 ease-in-out" aria-label="Progress status">
+        0% done
+      </button>
+    </div>
+  </nav>
+  <main class="flex items-center justify-center h-[calc(100vh-64px)]">
+    <div class="w-4/5 md:w-1/3 text-center space-y-6">
+      <header>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100">Gemini AI</h1>
+      </header>
+
+      
+
+      <div class="grid grid-cols-1 gap-3 text-left">
+        <button id="btnGoogle" class="w-full bg-blue-300 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold rounded-2xl px-6 py-3 shadow-lg transition duration-300 ease-in-out">Get Started 🚀</button>
+        <button id="btnWikipedia" class="w-full bg-purple-700 hover:bg-purple-600 dark:bg-purple-600 dark:hover:bg-purple-500 text-white font-semibold rounded-2xl px-6 py-3 shadow-lg transition duration-300 ease-in-out">Keep going 🤞</button>
+        <button id="btnGitHub" class="w-full bg-pink-700 hover:bg-pink-600 dark:bg-pink-600 dark:hover:bg-pink-500 text-white font-semibold rounded-2xl px-6 py-3 shadow-lg transition duration-300 ease-in-out">You are doing great 🤩</button>
+        <button id="btnStackOverflow" class="w-full bg-yellow-700 hover:bg-yellow-600 dark:bg-yellow-600 dark:hover:bg-yellow-500 text-white font-semibold rounded-2xl px-6 py-3 shadow-lg transition duration-300 ease-in-out">Don't stop until you're done 💪</button>
+        <button id="btnMozilla" class="w-full bg-orange-700 hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500 text-white font-semibold rounded-2xl px-6 py-3 shadow-lg transition duration-300 ease-in-out">we are proud of you 💙</button>
+      </div>
+
+      <p class="text-sm md:text-base text-gray-700 dark:text-gray-300">Click to open all Google links.</p>
+    </div>
+  </main>
+
+  <!-- Thank You Modal -->
+  <div id="thankyouOverlay" class="fixed inset-0 hidden items-center justify-center bg-black/40 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+    <div id="thankyouCard" class="bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-2xl shadow-2xl px-8 py-6 transform transition duration-300 opacity-0 scale-95 text-center">
+      <div class="text-3xl md:text-4xl font-bold text-blue-700 dark:text-blue-400 animate-bounce">Thank you!</div>
+      <p class="mt-2 text-sm md:text-base text-gray-700 dark:text-gray-300">Thanks for helping 💙</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const links = [
+        'https://www.google.com',
+        'https://www.wikipedia.org',
+        'https://github.com',
+        'https://stackoverflow.com',
+        'https://www.mozilla.org'
+      ];
+
+      // Track only buttons that actually exist in the DOM
+      const candidateIds = [
+        'openLinksBtn', // may not exist
+        'btnGoogle',
+        'btnWikipedia',
+        'btnGitHub',
+        'btnStackOverflow',
+        'btnMozilla'
+      ];
+      const allButtonIds = candidateIds.filter(id => document.getElementById(id));
+
+      const clickedButtons = new Set();
+      let shownThankYou = false;
+
+      const progressText = document.getElementById('progressText');
+      const navProgress = document.getElementById('navProgress');
+      function updateProgress() {
+        const total = allButtonIds.length || 1;
+        const percent = Math.round((clickedButtons.size / total) * 100);
+        if (progressText) progressText.textContent = percent + '% task done';
+        if (navProgress) navProgress.textContent = percent + '% done';
+      }
+
+      function showThankYou() {
+        if (shownThankYou) return;
+        shownThankYou = true;
+        const overlay = document.getElementById('thankyouOverlay');
+        const card = document.getElementById('thankyouCard');
+        if (!overlay || !card) return;
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opacity-0');
+          card.classList.remove('opacity-0', 'scale-95');
+        });
+        setTimeout(() => {
+          overlay.classList.add('opacity-0');
+          card.classList.add('opacity-0', 'scale-95');
+          setTimeout(() => overlay.classList.add('hidden'), 300);
+        }, 60000);
+      }
+
+      function checkAllClicked() {
+        if (clickedButtons.size === allButtonIds.length) {
+          showThankYou();
+        }
+      }
+
+      function markClicked(el, id) {
+        if (!el) return;
+        el.classList.remove('bg-blue-700', 'hover:bg-blue-600', 'dark:bg-blue-600', 'dark:hover:bg-blue-500');
+        el.classList.add('bg-green-700', 'hover:bg-green-600', 'dark:bg-green-600', 'dark:hover:bg-green-500');
+        if (id && !clickedButtons.has(id)) {
+          clickedButtons.add(id);
+          updateProgress();
+          checkAllClicked();
+        }
+      }
+
+      // Attach handler for main (batch) button only if present
+      const button = document.getElementById('openLinksBtn');
+      if (button) {
+        button.addEventListener('click', function() {
+          for (const url of links) {
+            window.open(url, '_blank');
+          }
+          markClicked(button, 'openLinksBtn');
+        });
+      }
+
+      const singleLinkButtons = [
+        { id: 'btnGoogle', url: 'https://aiskillshouse.com/student/qr-mediator.html?uid=9213&promptId=16' },
+        { id: 'btnWikipedia', url: 'https://aiskillshouse.com/student/qr-mediator.html?uid=9213&promptId=15' },
+        { id: 'btnGitHub', url: 'https://aiskillshouse.com/student/qr-mediator.html?uid=9213&promptId=14' },
+        { id: 'btnStackOverflow', url: 'https://aiskillshouse.com/student/qr-mediator.html?uid=9213&promptId=13' },
+        { id: 'btnMozilla', url: 'https://aiskillshouse.com/student/qr-mediator.html?uid=9213&promptId=17' }
+      ];
+
+      for (const { id, url } of singleLinkButtons) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function() {
+            window.open(url, '_blank');
+            markClicked(el, id);
+          });
+        }
+      }
+
+      // initialize progress on load
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
+ 
